@@ -14,7 +14,15 @@ export const createSupabaseClient = (): SupabaseClient => {
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || env.supabaseAnonKey;
   
   if (!supabaseUrl || !supabaseKey) {
-    throw new Error('Missing Supabase environment variables: NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY');
+    const missingVars: string[] = [];
+    if (!supabaseUrl) missingVars.push('NEXT_PUBLIC_SUPABASE_URL');
+    if (!supabaseKey) missingVars.push('NEXT_PUBLIC_SUPABASE_ANON_KEY');
+    
+    throw new Error(
+      `Missing Supabase environment variables: ${missingVars.join(' and ')}. ` +
+      `Please set these in your Vercel project settings under Environment Variables. ` +
+      `For local development, create a .env.local file with these variables.`
+    );
   }
 
   return createClient(supabaseUrl, supabaseKey);
@@ -30,7 +38,15 @@ export const createSupabaseServerClient = (): SupabaseClient => {
   const supabaseServiceRoleKey = process.env.NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY || env.supabaseServiceRoleKey;
 
   if (!supabaseUrl || !supabaseServiceRoleKey) {
-    throw new Error('Missing Supabase environment variables: NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY');
+    const missingVars: string[] = [];
+    if (!supabaseUrl) missingVars.push('NEXT_PUBLIC_SUPABASE_URL');
+    if (!supabaseServiceRoleKey) missingVars.push('NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY');
+    
+    throw new Error(
+      `Missing Supabase environment variables: ${missingVars.join(' and ')}. ` +
+      `Please set these in your Vercel project settings under Environment Variables. ` +
+      `For local development, create a .env.local file with these variables.`
+    );
   }
 
   return createClient(supabaseUrl, supabaseServiceRoleKey, {
